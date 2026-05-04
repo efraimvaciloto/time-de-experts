@@ -1,0 +1,16 @@
+{
+  "name": "experts",
+  "owner": {
+    "name": "Efraim Rabelo",
+    "email": "efraim@falecomigo.ai"
+  },
+  "plugins": [
+    {
+      "name": "experts",
+      "source": ".",
+      "description": "Time de 9 conselheiros estrategicos (Priestley, Hormozi, Cardone, Godin, Gary Vee, Belfort, Brunson, Kennedy, Robbins) para marketing, vendas e crescimento.",
+      "version": "1.0.0",
+      "category": "marketing"
+    }
+  ]
+}

@@ -1,18 +1,43 @@
 # SETUP — Adaptando os experts ao seu negócio
 
-Os 9 skills foram desenvolvidos originalmente para a **falecomigo.ai** (SaaS de atendimento por IA, ICP: corretores de imóveis e times comerciais). Os exemplos aplicados nos skills usam esse contexto como case-study — eles servem como **modelo concreto de COMO aplicar cada framework**, não como prescrição rígida.
+Os 9 comandos foram desenvolvidos originalmente para **falecomigo.ai** (SaaS de atendimento por IA, ICP: corretores e times comerciais). Os exemplos aplicados nos comandos usam esse contexto como **case-study** — eles servem como modelo concreto de COMO aplicar cada framework, não como prescrição rígida.
 
-Para usar com seu próprio negócio, siga 3 passos (≈ 5 minutos).
+Para usar com seu próprio negócio, siga 2 passos (≈ 5 minutos).
 
 ---
 
-## Passo 1 — Criar seu contexto de empresa
+## Passo 1 — Instalar o plugin
 
-Crie a pasta `contexto-empresa/` na raiz com **um único arquivo** descrevendo seu negócio:
+### Opção A: Marketplace local
+
+Coloque a pasta `experts/` em qualquer diretório acessível e rode no Claude Code:
 
 ```
-contexto-empresa/
-└── CONTEXTO.md
+/plugin marketplace add /caminho/absoluto/para/experts
+/plugin install experts@experts
+```
+
+### Opção B: Instalação manual
+
+```bash
+mkdir -p ~/.claude/commands
+cp experts/commands/*.md ~/.claude/commands/
+```
+
+> **Atenção:** na Opção B, o `${CLAUDE_PLUGIN_ROOT}` referenciado nos commands pode não resolver. Edite cada arquivo e troque `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/...` pelo caminho absoluto onde você deixou a pasta `cerebro-consulta/`.
+
+Após instalar, os comandos `/conselheiro-*` aparecem no Claude Code.
+
+---
+
+## Passo 2 — Criar `contexto-empresa/CONTEXTO.md`
+
+Os comandos buscam automaticamente um arquivo `contexto-empresa/CONTEXTO.md` na raiz do projeto onde você está trabalhando. Crie esse arquivo no seu projeto:
+
+```
+seu-projeto/
+└── contexto-empresa/
+    └── CONTEXTO.md
 ```
 
 ### Template de `CONTEXTO.md`
@@ -49,20 +74,14 @@ contexto-empresa/
 [1 frase do que tá te impedindo de crescer agora]
 ```
 
-Esse arquivo vira o **input padrão** que você cola junto com toda invocação dos conselheiros.
+Sem esse arquivo, o conselheiro vai pedir os dados-chave inline antes de responder.
 
 ---
 
-## Passo 2 — Como invocar
+## Como invocar
 
-Os skills aceitam `falecomigo.ai` nas referências como exemplo. Quando você invocar, **substitua mentalmente** ou seja explícito no prompt:
+### Sem contexto pré-configurado
 
-### ❌ Sem contexto
-```
-/conselheiro-hormozi modo: auditoria-oferta
-```
-
-### ✅ Com contexto
 ```
 /conselheiro-hormozi modo: auditoria-oferta
 
@@ -76,63 +95,38 @@ Conversão atual: [X%]
 Pergunta: [seu travamento]
 ```
 
-Ou, com `contexto-empresa/CONTEXTO.md` criado, simplesmente:
+### Com `contexto-empresa/CONTEXTO.md` criado
 
 ```
-/conselheiro-hormozi modo: auditoria-oferta. Use contexto-empresa/CONTEXTO.md.
+/conselheiro-hormozi modo: auditoria-oferta
+
 Conversão de check-out caiu 40% no último mês — o que auditar primeiro?
 ```
 
----
-
-## Passo 3 — (Opcional) Sanitizar referências
-
-Se quiser remover **todas** as menções a "falecomigo.ai" dos skills (deixá-los 100% genéricos), rode:
-
-```bash
-cd experts/
-find skills/ cerebro-consulta/ -type f -name "*.md" -exec \
-  sed -i '' 's/falecomigo\.ai/{sua_empresa}/g; s/falecomigo/{sua_empresa}/g' {} +
-```
-
-> ⚠️ **Atenção:** isso quebra os exemplos aplicados ("Aplicado à falecomigo.ai") — eles ficam com `{sua_empresa}` sem substituição real. Recomenda-se manter como case-study e adaptar mentalmente, em vez de sanitizar.
+O conselheiro vai ler `CONTEXTO.md` automaticamente.
 
 ---
 
-## Como o Claude descobre os skills
+## Sobre os exemplos "falecomigo.ai"
 
-O Claude Code carrega skills automaticamente de:
+Vários exemplos nos commands citam **falecomigo.ai** como case-study. Eles servem para mostrar como aplicar o framework concretamente. **Adapte mentalmente** trocando ICP, oferta, preço pelos seus.
 
-1. `~/.claude/skills/` (global, todos os projetos)
-2. `<projeto>/.claude/skills/` (local)
-3. `<projeto>/skills/` (com referência no `CLAUDE.md`)
-
-A forma mais simples — **clone este repo e copie/symlinque** os skills:
-
-```bash
-# Opção A: copiar (cada projeto fica com a sua versão)
-cp -r experts/skills/* ~/seu-projeto/.claude/skills/
-
-# Opção B: symlink global (todos os projetos compartilham)
-ln -s "$(pwd)/experts/skills/"*.md ~/.claude/skills/
-```
-
-Depois reinicie o Claude Code e os comandos `/conselheiro-*` aparecerão.
+Se quiser uma versão 100% sem menção a "falecomigo", abra os arquivos em `commands/` e `cerebro-consulta/` e faça find/replace. Atenção: isso quebra a cohesão dos exemplos aplicados.
 
 ---
 
 ## Onde ficam as personas (material-fonte)
 
-A pasta `cerebro-consulta/<expert>/persona.md` é **lida pelo skill em runtime** — o conselheiro consulta a destilação dos mantras/frameworks de cada expert pra fundamentar a resposta.
+A pasta `cerebro-consulta/<expert>/persona.md` é **lida pelo command em runtime** — o conselheiro consulta a destilação dos mantras e frameworks de cada expert pra fundamentar a resposta.
 
-**Não delete** essas pastas. Se você reorganizar, atualize os caminhos nos arquivos `skills/conselheiro-*.md` (busque por `cerebro-consulta`).
+**Não delete** essas pastas. Se você reorganizar, atualize os caminhos nos arquivos `commands/conselheiro-*.md` (busque por `cerebro-consulta`).
 
 ---
 
 ## Suporte
 
 - Bugs / dúvidas: abra issue no repo
-- Customização avançada: crie skills derivados em `skills/<seu-skill>.md`
+- Customização avançada: crie commands derivados em `commands/<seu-comando>.md`
 
 ---
 

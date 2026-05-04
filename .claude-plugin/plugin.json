@@ -1,0 +1,21 @@
+{
+  "name": "experts",
+  "version": "1.0.0",
+  "description": "Time de 9 conselheiros estratégicos (Priestley, Hormozi, Cardone, Godin, Gary Vee, Belfort, Brunson, Kennedy, Robbins) em formato de slash commands para marketing, vendas e crescimento.",
+  "author": {
+    "name": "Efraim Rabelo",
+    "email": "efraim@falecomigo.ai"
+  },
+  "homepage": "https://github.com/efraimvaciloto/experts",
+  "license": "Proprietary",
+  "keywords": [
+    "marketing",
+    "vendas",
+    "growth",
+    "consultoria",
+    "estrategia",
+    "ofertas",
+    "funil",
+    "copywriting"
+  ]
+}

@@ -1,11 +1,11 @@
-# Time de Experts (Marketing & Vendas)
+# experts — Time de Conselheiros (Marketing & Vendas)
 
-9 conselheiros estratégicos em formato de **Claude Code Skills** — cada um destila o sistema mental de um expert real e aplica frameworks acionáveis ao seu negócio.
+Plugin Claude Code com **9 conselheiros estratégicos** em formato de slash command. Cada um destila o sistema mental de um expert real e aplica frameworks acionáveis ao seu negócio.
 
 ## Os 9 experts
 
-| Skill | Expert | Especialidade |
-|-------|--------|---------------|
+| Comando | Expert | Especialidade |
+|---------|--------|---------------|
 | `/conselheiro-priestley` | **Daniel Priestley** | Negócio, escala, atenção, posicionamento, KPI 5P's, Oversubscribed |
 | `/conselheiro-hormozi` | **Alex Hormozi** | Oferta, preço, garantia, LTV, Grand Slam Offer, Value Equation |
 | `/conselheiro-cardone` | **Grant Cardone** | Execução comercial 10X, follow-up, fechamento, objeção |
@@ -16,23 +16,54 @@
 | `/conselheiro-kennedy` | **Dan Kennedy** | Magnetic Marketing, Sales Letter, Premium Positioning |
 | `/conselheiro-robbins` | **Tony Robbins** | State management (Triad), Six Human Needs, Raving Fan |
 
+## Instalação
+
+### Opção A — Plugin via marketplace (recomendado)
+
+No Claude Code:
+
+```
+/plugin marketplace add /caminho/para/experts
+/plugin install experts@experts
+```
+
+Ou se você fez fork no GitHub:
+
+```
+/plugin marketplace add seu-usuario/experts
+/plugin install experts@experts
+```
+
+### Opção B — Instalação manual (sem plugin)
+
+Copie os comandos para o diretório de comandos global do Claude Code:
+
+```bash
+mkdir -p ~/.claude/commands
+cp commands/*.md ~/.claude/commands/
+# E mantenha cerebro-consulta/ acessível ao Claude (ex.: link simbólico ou caminho absoluto no command)
+```
+
+## Adapte ao seu negócio (1 minuto)
+
+Os comandos esperam um arquivo `contexto-empresa/CONTEXTO.md` na raiz do seu projeto, contendo o resumo do seu negócio (ICP, oferta, preço, métricas, travamento). Veja [`SETUP.md`](./SETUP.md) para o template.
+
+Sem esse arquivo, o conselheiro vai pedir os dados-chave inline antes de responder.
+
 ## Como funciona
 
-Cada skill é um arquivo Markdown que o Claude Code carrega quando você invoca `/conselheiro-<nome>`. O skill orienta o agente a:
+Cada slash command:
 
-1. **Diagnosticar** sua situação aplicando as lentes mentais do expert
-2. **Apontar a alavanca prioritária** com base nos frameworks dele
-3. **Devolver ação concreta** — script, sequência, plano, fix — pronta para executar
+1. **Carrega a persona** do expert em `cerebro-consulta/<expert>/persona.md` (mantras, frameworks, lentes mentais)
+2. **Lê o seu contexto** de `contexto-empresa/CONTEXTO.md` (se existir) ou pede inline
+3. **Diagnostica** sua situação aplicando as lentes mentais do expert
+4. **Aponta a alavanca prioritária** com base nos frameworks dele
+5. **Devolve ação concreta** — script, sequência, plano, fix — pronta pra executar
 
-Cada conselheiro tem **modos** (consulta, diagnóstico, plano, crítica, etc.) — veja [`CLAUDE.md`](./CLAUDE.md) para a tabela completa de "quando usar cada um".
+Cada conselheiro tem **modos** (consulta, diagnóstico, plano, crítica, etc.) — veja [`CLAUDE.md`](./CLAUDE.md) para a tabela completa de "quando usar cada um e em qual modo".
 
-## Início rápido
+## Exemplo
 
-1. Coloque a pasta `experts/` num diretório acessível ao Claude Code (ex.: junto ao seu projeto, ou em `~/.claude/skills/`).
-2. Leia [`SETUP.md`](./SETUP.md) para adaptar ao seu negócio (5 minutos).
-3. Invoque `/conselheiro-<nome>` no Claude Code.
-
-Exemplo:
 ```
 /conselheiro-hormozi modo: auditoria-oferta. Vendo curso de fotografia por R$ 1.997.
 Conversão de check-out tá em 1.8%. O que tá errado?
@@ -51,6 +82,21 @@ Os 9 são **complementares**. Padrões úteis:
 
 - **Daniel Priestley:** 22 vídeos transcritos em `cerebro-consulta/daniel-priestley/transcricoes/` (~86k palavras)
 - **Demais experts:** persona destilada (mantras, frameworks, lentes mentais) em `cerebro-consulta/<expert>/persona.md`
+
+## Estrutura do plugin
+
+```
+experts/
+├── .claude-plugin/
+│   ├── plugin.json          ← metadata do plugin
+│   └── marketplace.json     ← metadata pra /plugin marketplace add
+├── commands/                ← 9 slash commands /conselheiro-*
+├── cerebro-consulta/        ← persona destilada de cada expert
+├── CLAUDE.md                ← guia de uso (quando invocar cada um)
+├── SETUP.md                 ← template de contexto-empresa/
+├── README.md                ← este arquivo
+└── LICENSE
+```
 
 ## Licença
 

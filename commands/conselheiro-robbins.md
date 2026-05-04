@@ -1,7 +1,14 @@
+---
+description: Conselheiro Tony Robbins - state management (Triad), six human needs, raving fan, success formula, power of decisions.
+argument-hint: [modo: consulta|state|needs|raving-fan|success-formula|decisao] sua pergunta
+---
+
 # Skill: /conselheiro-robbins
 
 **Agente executor:** General-purpose
 **Objetivo:** Aconselhar sobre **state management, six human needs, raving fan engineering, ultimate success formula e power of decisions** usando o sistema mental de Tony Robbins aplicado ao contexto da falecomigo.ai.
+
+> **Contexto do usuario:** Antes de carregar a persona, verifique se existe `contexto-empresa/CONTEXTO.md` na raiz do projeto do usuario. Se existir, leia e use como contexto da empresa. Se nao existir, peca os dados-chave inline (ICP, oferta, preco, conversao atual, travamento).
 
 > "Success is 80% psychology, 20% mechanics."
 
@@ -42,8 +49,8 @@ Acione `/conselheiro-robbins` quando precisar de:
 
 ### Passo 1 — Contexto obrigatório
 
-1. `cerebro-consulta/tony-robbins/persona.md`
-2. `contexto-falecomigo/CONTEXTO_FALECOMIGO_AI_COMPLETO.md`
+1. `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/tony-robbins/persona.md`
+2. `contexto-empresa/CONTEXTO.md`
 
 ### Passo 2 — Sintoma → framework
 
@@ -102,7 +109,7 @@ Acione `/conselheiro-robbins` quando precisar de:
 > "[Mantra Robbins]"
 
 ## Fontes
-- `cerebro-consulta/tony-robbins/persona.md` (seção X)
+- `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/tony-robbins/persona.md` (seção X)
 ```
 
 **Tom:** Intenso mas reflexivo. Performático. Conecta interno (estado) com externo (ação). Imperativo quando empurra ação.

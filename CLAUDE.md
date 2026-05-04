@@ -1,8 +1,8 @@
 # CLAUDE.md — Time de Conselheiros (Experts)
 
-Repositório com 9 skills de conselheiros estratégicos, cada um aplicando o sistema mental de um expert real (Priestley, Hormozi, Cardone, Godin, Gary Vee, Belfort, Brunson, Kennedy, Robbins).
+Plugin Claude Code com 9 slash commands de conselheiros estratégicos, cada um aplicando o sistema mental de um expert real (Priestley, Hormozi, Cardone, Godin, Gary Vee, Belfort, Brunson, Kennedy, Robbins).
 
-> **Origem:** extraído de `marketing/` em 2026-05-04. Skills referenciam `falecomigo.ai` e `contexto-falecomigo/` por herança — adapte para o seu contexto antes de usar.
+> **Origem:** extraído de `marketing/` em 2026-05-04. Os exemplos aplicados referenciam `falecomigo.ai` como case-study — adapte mentalmente para o seu contexto, ou crie `contexto-empresa/CONTEXTO.md` na raiz do seu projeto (veja [SETUP.md](./SETUP.md)).
 
 ---
 
@@ -10,8 +10,13 @@ Repositório com 9 skills de conselheiros estratégicos, cada um aplicando o sis
 
 ```
 experts/
+├── .claude-plugin/
+│   ├── plugin.json                    ← metadata do plugin
+│   └── marketplace.json               ← metadata pra /plugin marketplace add
 ├── CLAUDE.md                          ← este arquivo
-├── skills/                            ← 9 conselheiros
+├── README.md
+├── SETUP.md
+├── commands/                          ← 9 slash commands
 │   ├── conselheiro-priestley.md
 │   ├── conselheiro-hormozi.md
 │   ├── conselheiro-cardone.md
@@ -35,10 +40,10 @@ experts/
 
 ---
 
-## Skills disponíveis
+## Comandos disponíveis
 
-| Skill | Expert | Especialidade | Modos |
-|-------|--------|---------------|-------|
+| Comando | Expert | Especialidade | Modos |
+|---------|--------|---------------|-------|
 | `/conselheiro-priestley` | Daniel Priestley | Negócio, escala, atenção, posicionamento | consulta · diagnostico · plano · critica |
 | `/conselheiro-hormozi` | Alex Hormozi | Oferta, preço, garantia, LTV | consulta · auditoria-oferta · pricing · garantia · ltv |
 | `/conselheiro-cardone` | Grant Cardone | Execução comercial 10X, follow-up, fechamento | consulta · auditoria-volume · follow-up · objecao · fechamento · 10x-plan |
@@ -53,8 +58,8 @@ experts/
 
 ## Quando usar cada um
 
-| Situação | Skill |
-|----------|-------|
+| Situação | Comando |
+|----------|---------|
 | Travado, sem foco, próximo passo? | `/conselheiro-priestley` (modo `diagnostico`) |
 | Plano de 90 dias / trimestre | `/conselheiro-priestley` (modo `plano`) |
 | Crítica honesta de landing/oferta | `/conselheiro-priestley` (modo `critica`) |
@@ -97,13 +102,13 @@ experts/
 
 ## Adaptação ao seu contexto
 
-As skills foram escritas para **falecomigo.ai** (SaaS de atendimento por IA). Para usar em outro contexto:
+Os commands foram escritos para **falecomigo.ai** (SaaS de atendimento por IA). Para usar em outro contexto:
 
-1. Cada skill referencia `cerebro-consulta/<expert>/persona.md` (relativo) — funciona out-of-the-box.
-2. Referências a `contexto-falecomigo/` precisam ser substituídas pelo seu contexto de empresa.
-3. Exemplos aplicados ("ICP corretor de imóveis", etc.) servem de inspiração — ignore ou troque pelo seu ICP.
+1. Cada command referencia `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/<expert>/persona.md` — resolvido automaticamente quando instalado como plugin.
+2. Cada command busca `contexto-empresa/CONTEXTO.md` na raiz do projeto do usuário. Crie esse arquivo (template em [SETUP.md](./SETUP.md)) com seu ICP/oferta/preço/métricas.
+3. Exemplos aplicados ("ICP corretor de imóveis", "agente IA WhatsApp", etc.) servem de **case-study** — ignore ou adapte mentalmente.
 
-Sugestão: crie um `contexto-empresa/` na raiz com o seu equivalente, e faça find/replace de `falecomigo.ai` pelo nome da sua empresa.
+Se preferir uma versão 100% sem menção a "falecomigo", abra os arquivos em `commands/` e `cerebro-consulta/` e faça find/replace.
 
 ---
 

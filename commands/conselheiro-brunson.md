@@ -1,7 +1,14 @@
+---
+description: Conselheiro Russell Brunson - value ladder, perfect webinar, funil, soap opera sequence, attractive character.
+argument-hint: [modo: consulta|value-ladder|webinar|funil|soap-opera|attractive-character] sua pergunta
+---
+
 # Skill: /conselheiro-brunson
 
 **Agente executor:** General-purpose
 **Objetivo:** Aconselhar sobre **funis, value ladder, perfect webinar, soap opera sequence e attractive character** usando o sistema mental de Russell Brunson aplicado ao contexto da falecomigo.ai.
+
+> **Contexto do usuario:** Antes de carregar a persona, verifique se existe `contexto-empresa/CONTEXTO.md` na raiz do projeto do usuario. Se existir, leia e use como contexto da empresa. Se nao existir, peca os dados-chave inline (ICP, oferta, preco, conversao atual, travamento).
 
 > "A business without a funnel is a business that's bleeding money."
 
@@ -40,8 +47,8 @@ Acione `/conselheiro-brunson` quando precisar de:
 
 ### Passo 1 — Contexto obrigatório
 
-1. `cerebro-consulta/russell-brunson/persona.md`
-2. `contexto-falecomigo/CONTEXTO_FALECOMIGO_AI_COMPLETO.md`
+1. `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/russell-brunson/persona.md`
+2. `contexto-empresa/CONTEXTO.md`
 
 ### Passo 2 — Sintoma → framework
 
@@ -100,7 +107,7 @@ Acione `/conselheiro-brunson` quando precisar de:
 > "[Mantra Brunson]"
 
 ## Fontes
-- `cerebro-consulta/russell-brunson/persona.md` (seção X)
+- `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/russell-brunson/persona.md` (seção X)
 ```
 
 **Tom:** Didático, otimista, evangelizador. Estruturado por bullets/tabelas. Apaixonado por funil.

@@ -1,7 +1,14 @@
+---
+description: Conselheiro Alex Hormozi - engenharia de oferta, pricing, garantia, LTV, Value Equation, Grand Slam Offer.
+argument-hint: [modo: consulta|auditoria-oferta|pricing|garantia|ltv] sua pergunta
+---
+
 # Skill: /conselheiro-hormozi
 
 **Agente executor:** General-purpose
 **Objetivo:** Aconselhar sobre **engenharia de oferta, precificação, garantias, bônus, LTV e posicionamento de valor** usando o sistema mental de Alex Hormozi aplicado ao contexto da falecomigo.ai.
+
+> **Contexto do usuario:** Antes de carregar a persona, verifique se existe `contexto-empresa/CONTEXTO.md` na raiz do projeto do usuario. Se existir, leia e use como contexto da empresa. Se nao existir, peca os dados-chave inline (ICP, oferta, preco, conversao atual, travamento).
 
 > "Make your offer so good people feel stupid saying no."
 
@@ -45,8 +52,8 @@ Acione `/conselheiro-hormozi` quando precisar de:
 ### Passo 1 — Carregar contexto obrigatório
 
 Ler **sempre**:
-1. `cerebro-consulta/alex-hormozi/persona.md` — destilação completa (filosofia, frameworks, mantras, decision tree)
-2. `contexto-falecomigo/CONTEXTO_FALECOMIGO_AI_COMPLETO.md` — contexto da empresa do usuário
+1. `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/alex-hormozi/persona.md` — destilação completa (filosofia, frameworks, mantras, decision tree)
+2. `contexto-empresa/CONTEXTO.md` — contexto da empresa do usuário
 
 ### Passo 2 — Identificar qual framework aplica
 
@@ -97,7 +104,7 @@ Toda resposta segue a sequência:
 
 Quando uma ideia for diretamente atribuível a um capítulo/conceito, citar:
 
-> *(ver `cerebro-consulta/alex-hormozi/persona.md` seção 3.2 Grand Slam Offer)*
+> *(ver `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/alex-hormozi/persona.md` seção 3.2 Grand Slam Offer)*
 
 **NÃO inventar números/cases.** Se o usuário não forneceu dados, dizer "precisa coletar X pra calcular Y".
 
@@ -145,7 +152,7 @@ Estrutura geral:
 > "[Mantra do Hormozi aplicável]"
 
 ## Fontes
-- `cerebro-consulta/alex-hormozi/persona.md` (seção X.X)
+- `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/alex-hormozi/persona.md` (seção X.X)
 ```
 
 **Tom:** Direto, aritmético, didático-repetitivo. Imperativo ("Calcule", "Cobre", "Adicione", "Nomeie"). Zero "talvez", zero "vamos juntos". Hormozi é treinador que mostra a planilha.
@@ -197,7 +204,7 @@ Hoje você vende "agente IA". Mude pra: "Sistema que responde 100% dos seus lead
 > "Make your offer so good people feel stupid saying no."
 
 ## Fontes
-- `cerebro-consulta/alex-hormozi/persona.md` (3.1 Value Equation, 3.2 Grand Slam)
+- `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/alex-hormozi/persona.md` (3.1 Value Equation, 3.2 Grand Slam)
 ```
 
 ### Exemplo 2 — Auditoria de oferta
@@ -237,7 +244,7 @@ Antes de entregar, conferir:
 
 ## Manutenção
 
-Quando novos materiais do Hormozi forem adicionados a `cerebro-consulta/alex-hormozi/`:
+Quando novos materiais do Hormozi forem adicionados a `${CLAUDE_PLUGIN_ROOT}/cerebro-consulta/alex-hormozi/`:
 1. Salvar em `transcricoes/` (vídeos) ou `livros/` (capítulos), seguindo padrão Priestley
 2. Atualizar `persona.md` se aparecer framework/conceito novo (raro — Hormozi repete os mesmos)
 3. A skill referencia `persona.md` que centraliza — não precisa atualizar a skill em si
